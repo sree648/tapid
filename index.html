@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TapID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="font-family:sans-serif; text-align:center; padding:20px;">
+
+  <h1>Sreenath</h1>
+  <p>AI Developer | CSE Student</p>
+
+  <img src="https://via.placeholder.com/150" style="border-radius:50%">
+
+  <br><br>
+
+  <p>📞 +91 9876543210</p>
+
+  <button onclick="downloadVCF()">Save Contact</button>
+
+  <br><br>
+
+  <img id="qr" width="200">
+
+  <script>
+    function downloadVCF() {
+      const vcf = `
+BEGIN:VCARD
+VERSION:3.0
+FN:Sreenath
+TEL:+919876543210
+END:VCARD
+`;
+
+      const blob = new Blob([vcf], { type: "text/vcard" });
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "contact.vcf";
+      a.click();
+    }
+
+    document.getElementById("qr").src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+      window.location.href;
+  </script>
+
+</body>
+</html>
