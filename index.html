@@ -1,50 +1,227 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>TapID</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sreenath | TapID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+        .action-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .action-button:active {
+            transform: scale(0.95);
+        }
+        .qr-container {
+            background: white;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom message box instead of alert */
+        #notification {
+            transform: translateY(100px);
+            transition: transform 0.3s ease-out;
+        }
+        #notification.show {
+            transform: translateY(0);
+        }
+    </style>
 </head>
+<body class="min-h-screen flex flex-col items-center justify-start p-6 pb-20">
 
-<body style="font-family:sans-serif; text-align:center; padding:20px;">
+    <!-- Profile Section -->
+    <div class="w-full max-w-md mt-8 space-y-6">
+        
+        <!-- Main Card -->
+        <div class="glass-card rounded-[2.5rem] p-8 text-center flex flex-col items-center">
+            <div class="relative mb-6">
+                <div class="w-32 h-32 rounded-full overflow-hidden ring-4 ring-white shadow-lg">
+                    <img 
+                        src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sreenath&backgroundColor=b6e3f4" 
+                        alt="Sreenath"
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://via.placeholder.com/150'"
+                    >
+                </div>
+                <div class="absolute bottom-1 right-1 bg-green-500 w-6 h-6 rounded-full border-4 border-white"></div>
+            </div>
 
-  <h1>Sreenath</h1>
-  <p>AI Developer | CSE Student</p>
+            <h1 class="text-3xl font-bold tracking-tight mb-1">Sreenath</h1>
+            <p class="text-blue-600 font-medium text-sm tracking-wide uppercase">AI Developer | CSE Student</p>
+            
+            <p class="text-slate-500 mt-4 text-sm leading-relaxed max-w-[250px]">
+                Building intelligent solutions and exploring the future of computing.
+            </p>
 
-  <img src="https://via.placeholder.com/150" style="border-radius:50%">
+            <!-- Quick Actions -->
+            <div class="flex gap-4 mt-8 w-full">
+                <button onclick="downloadVCF()" class="action-button flex-1 bg-slate-900 text-white py-4 rounded-2xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                    Save Contact
+                </button>
+                <button onclick="shareProfile()" class="action-button bg-white border border-slate-200 p-4 rounded-2xl hover:bg-slate-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+                </button>
+            </div>
+        </div>
 
-  <br><br>
+        <!-- Social Links -->
+        <div class="grid grid-cols-1 gap-3">
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/sreenath-d-426772384" target="_blank" class="glass-card p-4 rounded-2xl flex items-center justify-between hover:scale-[1.02] transition-transform">
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-100 p-3 rounded-xl text-blue-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-slate-400 font-medium">LinkedIn</p>
+                        <p class="font-semibold">Sreenath D</p>
+                    </div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
 
-  <p>📞 +91 9876543210</p>
+            <!-- Instagram -->
+            <a href="https://instagram.com/sreenath_1401" target="_blank" class="glass-card p-4 rounded-2xl flex items-center justify-between hover:scale-[1.02] transition-transform">
+                <div class="flex items-center gap-4">
+                    <div class="bg-pink-100 p-3 rounded-xl text-pink-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-slate-400 font-medium">Instagram</p>
+                        <p class="font-semibold">@sreenath_1401</p>
+                    </div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
 
-  <button onclick="downloadVCF()">Save Contact</button>
+            <!-- Phone -->
+            <div onclick="copyToClipboard('+916302630785', 'Phone number copied!')" class="glass-card p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:scale-[1.02] transition-transform">
+                <div class="flex items-center gap-4">
+                    <div class="bg-green-100 p-3 rounded-xl text-green-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs text-slate-400 font-medium">Phone</p>
+                        <p class="font-semibold">+91 6302630785</p>
+                    </div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            </div>
+        </div>
 
-  <br><br>
+        <!-- QR Code Section -->
+        <div class="flex flex-col items-center pt-8 pb-4">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-4">Scan to Share</p>
+            <div class="qr-container">
+                <img id="qr" width="140" height="140" alt="QR Code" class="rounded-lg">
+            </div>
+            <p class="text-[10px] text-slate-400 mt-4">Powered by TapID</p>
+        </div>
 
-  <img id="qr" width="200">
+    </div>
 
-  <script>
-    function downloadVCF() {
-      const vcf = `
-BEGIN:VCARD
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full text-sm font-medium shadow-2xl flex items-center gap-2 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="notif-text">Success!</span>
+    </div>
+
+    <script>
+        // Data Configuration
+        const profileData = {
+            name: "Sreenath",
+            phone: "+919876543210",
+            email: "sreenath@example.com", // Add your real email if you want
+            title: "AI Developer",
+            linkedin: "https://linkedin.com/in/sreenath-d-426772384",
+            instagram: "sreenath_1401"
+        };
+
+        // Initialize QR Code
+        const currentUrl = window.location.href;
+        document.getElementById("qr").src = 
+            `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(currentUrl)}&color=1e293b&margin=10`;
+
+        // Download VCF Logic
+        function downloadVCF() {
+            const vcfContent = `BEGIN:VCARD
 VERSION:3.0
-FN:Sreenath
-TEL:+919876543210
-END:VCARD
-`;
+FN:${profileData.name}
+TITLE:${profileData.title}
+TEL;TYPE=CELL:${profileData.phone}
+URL:${profileData.linkedin}
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/${profileData.instagram}
+END:VCARD`;
 
-      const blob = new Blob([vcf], { type: "text/vcard" });
-      const url = window.URL.createObjectURL(blob);
+            const blob = new Blob([vcfContent], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${profileData.name}_Contact.vcf`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showNotification("VCF File Generated!");
+        }
 
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "contact.vcf";
-      a.click();
-    }
+        // Web Share API
+        async function shareProfile() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: `${profileData.name}'s TapID`,
+                        text: `Check out Sreenath's digital business card!`,
+                        url: currentUrl,
+                    });
+                } catch (err) {
+                    console.error("Share failed", err);
+                }
+            } else {
+                copyToClipboard(currentUrl, "Link copied to clipboard!");
+            }
+        }
 
-    document.getElementById("qr").src =
-      "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
-      window.location.href;
-  </script>
+        // Copy Helper
+        function copyToClipboard(text, message) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showNotification(message);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
 
+        // Notification Helper
+        function showNotification(text) {
+            const notif = document.getElementById('notification');
+            const notifText = document.getElementById('notif-text');
+            notifText.innerText = text;
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+    </script>
 </body>
 </html>
