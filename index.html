@@ -3,160 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sreenath | TapID</title>
+    <title>Sreenath | AI Developer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-dark: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.2);
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
         }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 1000px;
+            width: 100%;
         }
-        .action-button {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+        .bento-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
         }
-        .action-button:active {
-            transform: scale(0.95);
+
+        .bento-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px var(--accent-glow);
         }
-        .qr-container {
+
+        /* Responsive Grid Logic */
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .col-span-4 { grid-column: span 2; }
+            .col-span-3 { grid-column: span 2; }
+            .col-span-2 { grid-column: span 2; }
+        }
+
+        @media (max-width: 480px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .col-span-4, .col-span-3, .col-span-2, .col-span-1 {
+                grid-column: span 1;
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .qr-wrapper {
             background: white;
-            padding: 1rem;
-            border-radius: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem;
+            border-radius: 1.25rem;
+            display: inline-block;
         }
-        /* Custom message box instead of alert */
+
         #notification {
             transform: translateY(100px);
-            transition: transform 0.3s ease-out;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         #notification.show {
             transform: translateY(0);
         }
+
+        .shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(255, 255, 255, 0.05),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: 0.75s;
+        }
+
+        .bento-item:hover .shimmer {
+            left: 150%;
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start p-6 pb-20">
+<body class="min-h-screen flex flex-col items-center justify-center p-4 md:p-8">
 
-    <!-- Profile Section -->
-    <div class="w-full max-w-md mt-8 space-y-6">
+    <!-- Background Decoration -->
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-900/20 blur-[120px] rounded-full -z-10"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-900/20 blur-[120px] rounded-full -z-10"></div>
+
+    <div class="bento-grid">
         
-        <!-- Main Card -->
-        <div class="glass-card rounded-[2.5rem] p-8 text-center flex flex-col items-center">
-            <div class="relative mb-6">
-                <div class="w-32 h-32 rounded-full overflow-hidden ring-4 ring-white shadow-lg">
+        <!-- Profile Header -->
+        <div class="bento-item col-span-2 row-span-2 flex flex-col justify-between group">
+            <div class="shimmer"></div>
+            <div class="flex items-start justify-between">
+                <div class="relative">
                     <img 
-                        src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sreenath&backgroundColor=b6e3f4" 
+                        src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sreenath&backgroundColor=6366f1" 
                         alt="Sreenath"
-                        class="w-full h-full object-cover"
-                        onerror="this.src='https://via.placeholder.com/150'"
+                        class="w-24 h-24 rounded-2xl border-2 border-white/10 group-hover:border-indigo-500 transition-colors"
                     >
+                    <div class="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-4 border-[#050505] flex items-center justify-center">
+                        <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                    </div>
                 </div>
-                <div class="absolute bottom-1 right-1 bg-green-500 w-6 h-6 rounded-full border-4 border-white"></div>
+                <span class="text-[10px] font-bold tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">Online</span>
             </div>
-
-            <h1 class="text-3xl font-bold tracking-tight mb-1">Sreenath</h1>
-            <p class="text-blue-600 font-medium text-sm tracking-wide uppercase">AI Developer | CSE Student</p>
             
-            <p class="text-slate-500 mt-4 text-sm leading-relaxed max-w-[250px]">
-                Building intelligent solutions and exploring the future of computing.
-            </p>
-
-            <!-- Quick Actions -->
-            <div class="flex gap-4 mt-8 w-full">
-                <button onclick="downloadVCF()" class="action-button flex-1 bg-slate-900 text-white py-4 rounded-2xl font-semibold flex items-center justify-center gap-2 hover:bg-slate-800">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
-                    Save Contact
-                </button>
-                <button onclick="shareProfile()" class="action-button bg-white border border-slate-200 p-4 rounded-2xl hover:bg-slate-50">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
-                </button>
+            <div class="mt-8">
+                <h1 class="text-4xl font-extrabold tracking-tight gradient-text">Sreenath</h1>
+                <p class="text-slate-400 mt-2 font-medium">AI Developer & CSE Enthusiast</p>
+                <div class="flex gap-2 mt-4">
+                    <span class="text-[10px] bg-white/5 border border-white/10 px-2 py-1 rounded-md text-slate-300">PyTorch</span>
+                    <span class="text-[10px] bg-white/5 border border-white/10 px-2 py-1 rounded-md text-slate-300">React</span>
+                    <span class="text-[10px] bg-white/5 border border-white/10 px-2 py-1 rounded-md text-slate-300">LLMs</span>
+                </div>
             </div>
         </div>
 
-        <!-- Social Links -->
-        <div class="grid grid-cols-1 gap-3">
-            <!-- LinkedIn -->
-            <a href="https://linkedin.com/in/sreenath-d-426772384" target="_blank" class="glass-card p-4 rounded-2xl flex items-center justify-between hover:scale-[1.02] transition-transform">
-                <div class="flex items-center gap-4">
-                    <div class="bg-blue-100 p-3 rounded-xl text-blue-600">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-slate-400 font-medium">LinkedIn</p>
-                        <p class="font-semibold">Sreenath D</p>
-                    </div>
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
+        <!-- QR Code -->
+        <div class="bento-item col-span-1 flex flex-col items-center justify-center gap-3">
+            <div class="qr-wrapper">
+                <img id="qr" width="100" height="100" alt="QR Code">
+            </div>
+            <p class="text-[10px] font-bold text-slate-500 tracking-widest uppercase">Tap to Scan</p>
+        </div>
 
-            <!-- Instagram -->
-            <a href="https://instagram.com/sreenath_1401" target="_blank" class="glass-card p-4 rounded-2xl flex items-center justify-between hover:scale-[1.02] transition-transform">
-                <div class="flex items-center gap-4">
-                    <div class="bg-pink-100 p-3 rounded-xl text-pink-600">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-slate-400 font-medium">Instagram</p>
-                        <p class="font-semibold">@sreenath_1401</p>
-                    </div>
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
+        <!-- Action: Save Contact -->
+        <button onclick="downloadVCF()" class="bento-item col-span-1 bg-indigo-600 hover:bg-indigo-500 border-none flex flex-col items-center justify-center gap-3 group text-white">
+            <div class="bg-white/20 p-3 rounded-2xl group-hover:scale-110 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 11h6"/><path d="M19 8v6"/></svg>
+            </div>
+            <span class="font-bold text-sm">Save Contact</span>
+        </button>
 
-            <!-- Phone -->
-            <div onclick="copyToClipboard('+916302630785', 'Phone number copied!')" class="glass-card p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:scale-[1.02] transition-transform">
-                <div class="flex items-center gap-4">
-                    <div class="bg-green-100 p-3 rounded-xl text-green-600">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </div>
-                    <div class="text-left">
-                        <p class="text-xs text-slate-400 font-medium">Phone</p>
-                        <p class="font-semibold">+91 6302630785</p>
-                    </div>
-                </div>
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        <!-- Social: LinkedIn -->
+        <a href="https://linkedin.com/in/sreenath-d-426772384" target="_blank" class="bento-item col-span-1 flex flex-col justify-between group">
+            <div class="text-blue-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Connect</p>
+                <p class="font-bold text-sm">LinkedIn</p>
+            </div>
+        </a>
+
+        <!-- Focus Area -->
+        <div class="bento-item col-span-1 flex flex-col justify-between bg-gradient-to-br from-indigo-500/10 to-transparent">
+            <div class="text-indigo-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><path d="M12 18v4"/><path d="m8 18 4-4 4 4"/></svg>
+            </div>
+            <div class="mt-2">
+                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Focus</p>
+                <p class="font-bold text-sm">Gen AI Tools</p>
             </div>
         </div>
 
-        <!-- QR Code Section -->
-        <div class="flex flex-col items-center pt-8 pb-4">
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-4">Scan to Share</p>
-            <div class="qr-container">
-                <img id="qr" width="140" height="140" alt="QR Code" class="rounded-lg">
+        <!-- Social: Instagram -->
+        <a href="https://instagram.com/sreenath_1401" target="_blank" class="bento-item col-span-1 flex flex-col justify-between group">
+            <div class="text-pink-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             </div>
-            <p class="text-[10px] text-slate-400 mt-4">Powered by TapID</p>
+            <div>
+                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Social</p>
+                <p class="font-bold text-sm">Instagram</p>
+            </div>
+        </a>
+
+        <!-- Phone Card -->
+        <div onclick="copyToClipboard('+916302630785', 'Phone number copied!')" class="bento-item col-span-1 flex flex-col justify-between cursor-pointer group">
+            <div class="text-green-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Call Me</p>
+                <p class="font-bold text-sm truncate">+91 6302...</p>
+            </div>
         </div>
 
+        <!-- Share Card -->
+        <button onclick="shareProfile()" class="bento-item col-span-2 flex items-center justify-between group">
+            <div class="flex items-center gap-4">
+                <div class="bg-white/5 p-3 rounded-xl text-slate-300 group-hover:text-white group-hover:bg-indigo-500 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+                </div>
+                <div class="text-left">
+                    <p class="font-bold text-sm">Share Digital Card</p>
+                    <p class="text-[10px] text-slate-500">Spread the word</p>
+                </div>
+            </div>
+            <div class="text-slate-600 group-hover:text-indigo-400 group-hover:translate-x-1 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+        </button>
+
+    </div>
+
+    <!-- Footer Tag -->
+    <div class="mt-8 text-center">
+        <p class="text-[10px] text-slate-600 font-bold tracking-[0.3em] uppercase">Built with TapID Technology</p>
     </div>
 
     <!-- Notification Toast -->
-    <div id="notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full text-sm font-medium shadow-2xl flex items-center gap-2 z-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><polyline points="20 6 9 17 4 12"/></svg>
-        <span id="notif-text">Success!</span>
+    <div id="notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-indigo-600 text-white px-8 py-4 rounded-3xl text-sm font-bold shadow-[0_20px_50px_rgba(99,102,241,0.4)] flex items-center gap-3 z-50">
+        <div class="bg-white/20 p-1.5 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span id="notif-text">Action Successful</span>
     </div>
 
     <script>
-        // Data Configuration
         const profileData = {
             name: "Sreenath",
-            phone: "+919876543210",
-            email: "sreenath@example.com", // Add your real email if you want
+            phone: "+916302630785",
             title: "AI Developer",
             linkedin: "https://linkedin.com/in/sreenath-d-426772384",
             instagram: "sreenath_1401"
         };
 
-        // Initialize QR Code
         const currentUrl = window.location.href;
         document.getElementById("qr").src = 
-            `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(currentUrl)}&color=1e293b&margin=10`;
+            `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}&color=050505&margin=10`;
 
-        // Download VCF Logic
         function downloadVCF() {
             const vcfContent = `BEGIN:VCARD
 VERSION:3.0
@@ -177,27 +267,25 @@ END:VCARD`;
             document.body.removeChild(a);
             window.URL.revokeObjectURL(url);
             
-            showNotification("VCF File Generated!");
+            showNotification("Contact File Downloaded!");
         }
 
-        // Web Share API
         async function shareProfile() {
             if (navigator.share) {
                 try {
                     await navigator.share({
-                        title: `${profileData.name}'s TapID`,
+                        title: `${profileData.name}'s Profile`,
                         text: `Check out Sreenath's digital business card!`,
                         url: currentUrl,
                     });
                 } catch (err) {
-                    console.error("Share failed", err);
+                    copyToClipboard(currentUrl, "Link copied to clipboard!");
                 }
             } else {
                 copyToClipboard(currentUrl, "Link copied to clipboard!");
             }
         }
 
-        // Copy Helper
         function copyToClipboard(text, message) {
             const textArea = document.createElement("textarea");
             textArea.value = text;
@@ -206,13 +294,10 @@ END:VCARD`;
             try {
                 document.execCommand('copy');
                 showNotification(message);
-            } catch (err) {
-                console.error('Copy failed', err);
-            }
+            } catch (err) {}
             document.body.removeChild(textArea);
         }
 
-        // Notification Helper
         function showNotification(text) {
             const notif = document.getElementById('notification');
             const notifText = document.getElementById('notif-text');
